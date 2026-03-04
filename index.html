@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilogy Mobile: War</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0e0e0e;
+    color: white;
+}
+
+header {
+    background: black;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    background: #1a1a1a;
+}
+
+.tab {
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background: #333;
+}
+
+.active {
+    background: #444;
+}
+
+.content {
+    padding: 20px;
+}
+
+.button {
+    background: #007bff;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.button:hover {
+    background: #0056b3;
+}
+
+.progress-bar {
+    width: 100%;
+    background: #333;
+    margin-top: 5px;
+}
+
+.progress-fill {
+    height: 10px;
+    width: 0%;
+    background: lime;
+}
+
+#blackScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>Trilogy Mobile: War</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="openTab('downloads')">Downloads</div>
+    <div class="tab" onclick="openTab('servers')">Servers</div>
+</div>
+
+<div id="downloads" class="content">
+    <h3>Core Assets</h3>
+    <div class="button" onclick="startDownload(1, 3000)">Play</div>
+    <div class="progress-bar"><div id="progress1" class="progress-fill"></div></div>
+
+    <h3>Multiplayer Package</h3>
+    <div class="button" onclick="startDownload(2, 6000)">Play</div>
+    <div class="progress-bar"><div id="progress2" class="progress-fill"></div></div>
+</div>
+
+<div id="servers" class="content" style="display:none;">
+    <h3 onclick="showServer()">Definitive edition - Modern Warfare</h3>
+    <div id="serverDetails" style="display:none;">
+        <p>Status: <span style="color:lime;">ONLINE</span></p>
+        <canvas id="chart" width="300" height="150"></canvas>
+        <div class="button" onclick="playGame()">Играть</div>
+    </div>
+</div>
+
+<div id="blackScreen"></div>
+
+<script>
+function openTab(tabName) {
+    document.getElementById("downloads").style.display = "none";
+    document.getElementById("servers").style.display = "none";
+    document.getElementById(tabName).style.display = "block";
+
+    let tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => tab.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+function startDownload(id, duration) {
+    let progress = document.getElementById("progress" + id);
+    let width = 0;
+    let interval = 50;
+    let step = 100 / (duration / interval);
+
+    let loader = setInterval(function() {
+        width += step;
+        progress.style.width = width + "%";
+
+        if (width >= 100) {
+            clearInterval(loader);
+            if (document.getElementById("progress1").style.width === "100%" &&
+                document.getElementById("progress2").style.width === "100%") {
+                alert("You are using the latest version of the game.");
+            }
+        }
+    }, interval);
+}
+
+function showServer() {
+    document.getElementById("serverDetails").style.display = "block";
+    drawChart();
+}
+
+function drawChart() {
+    let canvas = document.getElementById("chart");
+    let ctx = canvas.getContext("2d");
+
+    let data = [100, 120, 140, 160, 180, 200, 220, 240, 250];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.strokeStyle = "lime";
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < data.length; i++) {
+        let x = i * 35;
+        let y = 150 - (data[i] / 250 * 150);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.stroke();
+}
+
+function playGame() {
+    let screen = document.getElementById("blackScreen");
+    screen.style.display = "block";
+
+    setTimeout(() => {
+        screen.style.display = "none";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
